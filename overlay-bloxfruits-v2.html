@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px;
+    overflow: hidden;
+  }
+
+  /* Conteneur principal avec bordure lumineuse animée */
+  .card-wrapper {
+    position: relative;
+    width: 375px;
+    padding: 2.5px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #fbbf24, #38bdf8, #a855f7, #fbbf24);
+    background-size: 300% 300%;
+    animation: borderShift 6s ease infinite;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75), 0 0 22px rgba(56, 189, 248, 0.25);
+  }
+
+  @keyframes borderShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .overlay-card {
+    background: radial-gradient(circle at top right, rgba(30, 58, 138, 0.94), rgba(9, 14, 32, 0.96) 70%);
+    border-radius: 20px;
+    padding: 15px 14px 14px;
+    color: #ffffff;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Lueur décorative en haut */
+  .overlay-card::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.28), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* En-tête */
+  .header {
+    text-align: center;
+    padding-bottom: 11px;
+    margin-bottom: 11px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    position: relative;
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 2px 10px;
+    border-radius: 99px;
+    margin-bottom: 5px;
+  }
+
+  .header-title {
+    font-size: 19px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    background: linear-gradient(90deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.35));
+  }
+
+  .header-sub {
+    font-size: 11px;
+    color: #cbd5e1;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* Liste des défis */
+  .tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8.5px;
+  }
+
+  .tier {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 8px 10px;
+    overflow: hidden;
+  }
+
+  /* Couleurs par rareté Blox Fruits */
+  .tier-1 { border-left: 4px solid #fb7185; }
+  .tier-2 { border-left: 4px solid #38bdf8; }
+  .tier-3 { border-left: 4px solid #a855f7; }
+  .tier-4 {
+    border-left: 4px solid #f59e0b;
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(255, 255, 255, 0.04));
+  }
+  .tier-5 {
+    border-left: 4px solid #ec4899;
+    border-color: rgba(236, 72, 153, 0.55);
+    background: linear-gradient(100deg, rgba(168, 85, 247, 0.28), rgba(236, 72, 153, 0.22), rgba(15, 23, 42, 0.6));
+    box-shadow: 0 0 18px rgba(236, 72, 153, 0.30);
+  }
+
+  /* Reflet brillant animé sur le palier Mythique (Galaxie) */
+  .tier-5::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    animation: sheen 3.5s infinite;
+    pointer-events: none;
+  }
+
+  @keyframes sheen {
+    0% { left: -120%; }
+    45%, 100% { left: 160%; }
+  }
+
+  /* Médaillon de l'image cadeau */
+  .gift-box {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .tier-1 .gift-box { box-shadow: inset 0 0 14px rgba(251, 113, 133, 0.35); }
+  .tier-2 .gift-box { box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.35); }
+  .tier-3 .gift-box { box-shadow: inset 0 0 14px rgba(168, 85, 247, 0.40); }
+  .tier-4 .gift-box { box-shadow: inset 0 0 14px rgba(245, 158, 11, 0.45); }
+  .tier-5 .gift-box {
+    box-shadow: inset 0 0 16px rgba(236, 72, 153, 0.65), 0 0 10px rgba(236, 72, 153, 0.4);
+    border-color: rgba(244, 114, 182, 0.6);
+  }
+
+  .gift-img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+    animation: floatIcon 3s ease-in-out infinite;
+  }
+
+  .tier-2 .gift-img { animation-delay: 0.4s; }
+  .tier-3 .gift-img { animation-delay: 0.8s; }
+  .tier-4 .gift-img { animation-delay: 1.2s; }
+  .tier-5 .gift-img { animation-delay: 1.6s; }
+
+  @keyframes floatIcon {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-2.5px) scale(1.04); }
+  }
+
+  .fallback-emoji {
+    font-size: 26px;
+    display: none;
+  }
+
+  /* Textes */
+  .info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .top-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+
+  .gift-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .coins-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.25), rgba(217, 119, 6, 0.22));
+    color: #fde047;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    flex-shrink: 0;
+  }
+
+  .coin-svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  .challenge {
+    font-size: 11px;
+    line-height: 1.35;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+
+  .challenge strong {
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  .tier-5 .challenge strong {
+    color: #f9a8d4;
+  }
+</style>
+</head>
+<body>
+
+<div class="card-wrapper">
+  <div class="overlay-card">
+    <div class="header">
+      <div class="header-badge">⚔️ Live Interactif • Roblox</div>
+      <div class="header-title">Défis Blox Fruits</div>
+      <div class="header-sub">Envoie un cadeau pour me piéger en jeu !</div>
+    </div>
+
+    <div class="tier-list">
+
+      <!-- 1. Rose (1 pièce) -->
+      <div class="tier tier-1">
+        <div class="gift-box">
+          <img class="gift-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp" alt="Rose" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="fallback-emoji">🌹</span>
+        </div>
+        <div class="info">
+          <div class="top-line">
+            <span class="gift-name">Rose</span>
+            <span class="coins-badge">
+              <svg class="coin-svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FBBF24" stroke="#FEF08A" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#78350F">C</text></svg>
+              1
+            </span>
+          </div>
+          <div class="challenge"><strong>Sans Fruit (15s)</strong> — Épée ou Combat uniquement !</div>
+        </div>
+      </div>
+
+      <!-- 2. Donut (30 pièces) -->
+      <div class="tier tier-2">
+        <div class="gift-box">
+          <img class="gift-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp" alt="Donut" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="fallback-emoji">🍩</span>
+        </div>
+        <div class="info">
+          <div class="top-line">
+            <span class="gift-name">Donut</span>
+            <span class="coins-badge">
+              <svg class="coin-svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FBBF24" stroke="#FEF08A" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#78350F">C</text></svg>
+              30
+            </span>
+          </div>
+          <div class="challenge"><strong>Zéro Haki (1 min)</strong> — Aura &amp; Instinct désactivés !</div>
+        </div>
+      </div>
+
+      <!-- 3. Cœur avec les mains (100 pièces) -->
+      <div class="tier tier-3">
+        <div class="gift-box">
+          <img class="gift-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/6cd022271dc4669d182cad856384870f~tplv-obj.webp" alt="Cœur avec les mains" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="fallback-emoji">🫶</span>
+        </div>
+        <div class="info">
+          <div class="top-line">
+            <span class="gift-name">Cœur avec les mains</span>
+            <span class="coins-badge">
+              <svg class="coin-svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FBBF24" stroke="#FEF08A" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#78350F">C</text></svg>
+              100
+            </span>
+          </div>
+          <div class="challenge"><strong>Chasse PvP forcée</strong> — J'attaque le prochain joueur (0 fuite) !</div>
+        </div>
+      </div>
+
+      <!-- 4. Lunettes de soleil (199 pièces) -->
+      <div class="tier tier-4">
+        <div class="gift-box">
+          <img class="gift-img" src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/08af67ab13a8053269bf539fd27f3873.png~tplv-obj.webp" alt="Lunettes de soleil" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="fallback-emoji">🕶️</span>
+        </div>
+        <div class="info">
+          <div class="top-line">
+            <span class="gift-name">Lunettes de soleil</span>
+            <span class="coins-badge">
+              <svg class="coin-svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FBBF24" stroke="#FEF08A" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#78350F">C</text></svg>
+              199
+            </span>
+          </div>
+          <div class="challenge"><strong>Boss / Raid Solo</strong> — Si je meurs = je Drop un Fruit !</div>
+        </div>
+      </div>
+
+      <!-- 5. Galaxie (1 000 pièces) -->
+      <div class="tier tier-5">
+        <div class="gift-box">
+          <img class="gift-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/79a02148079526539f7599150da9fd28.png~tplv-obj.webp" alt="Galaxie" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="fallback-emoji">🌌</span>
+        </div>
+        <div class="info">
+          <div class="top-line">
+            <span class="gift-name">Galaxie</span>
+            <span class="coins-badge">
+              <svg class="coin-svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FBBF24" stroke="#FEF08A" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#78350F">C</text></svg>
+              1 000
+            </span>
+          </div>
+          <div class="challenge"><strong>Fruit au choix du Tchat</strong> + 1 Gacha (Roll) offert !</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
